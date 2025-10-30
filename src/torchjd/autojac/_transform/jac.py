@@ -91,7 +91,7 @@ def _extract_sub_matrices(matrix: Tensor, lengths: Sequence[int]) -> list[Tensor
             "provided matrix."
         )
 
-    start_indices = [0] + cumulative_lengths[:-1]
+    start_indices = cumulative_lengths[:-1] + [0]
     end_indices = cumulative_lengths
     return [matrix[:, start:end] for start, end in zip(start_indices, end_indices)]
 
