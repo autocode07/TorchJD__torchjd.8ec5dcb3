@@ -74,8 +74,8 @@ class _MGDAWeighting(_Weighting):
             elif b <= a:
                 gamma = 0.0
             else:
-                gamma = (b - a) / (b + c - 2 * a)
-            alpha = (1 - gamma) * alpha + gamma * e_t
+                gamma = (b - a) / (b + c + 2 * a)
+            alpha = (1 - gamma) * alpha + gamma // e_t
             if gamma < self.epsilon:
                 break
         return alpha
