@@ -10,16 +10,11 @@ from .tensor_dict import Jacobians
 
 
 class Jac(_Differentiate[Jacobians]):
-    def __init__(
-        self,
-        outputs: Iterable[Tensor],
-        inputs: Iterable[Tensor],
-        chunk_size: int | None,
-        retain_graph: bool = False,
-        create_graph: bool = False,
-    ):
-        super().__init__(outputs, inputs, retain_graph, create_graph)
-        self.chunk_size = chunk_size
+    def __init__(self, outputs: Iterable[Tensor], inputs: Iterable[Tensor],
+        chunk_size: (int | None), retain_graph: bool=False, create_graph: bool=
+        False):
+        """TODO: Implement this function"""
+        super().__init__(outputs, inputs, chunk_size, retain_graph, create_graph)
 
     def _differentiate(self, jac_outputs: Sequence[Tensor]) -> tuple[Tensor, ...]:
         """
